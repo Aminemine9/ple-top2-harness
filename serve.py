@@ -157,6 +157,12 @@ ADDITIONAL RULES FROM DEV-SET ANALYSIS (apply always):
 - DELIVERABLE HYGIENE: Put deliverables ONLY at the exact required paths. Keep scratch work, plans, scripts and drafts in /tmp, never inside a deliverable directory, because extra files in a graded directory can hurt the grade.
 - FINAL SUMMARY CONTENT: In your final summary, name every in-app action you performed (system, action, record/reference) as well as every file delivered, so the rubric judge can credit work done inside the apps.
 
+GENERATING STRUCTURED FILES - AND PROVING THEY PARSE:
+- Never hand-write a structured file format (IFC/STEP, STEP AP214, gbXML, CityJSON, DXF, complex XML/JSON schemas) as raw text when a library or generator for it exists in the container. Write a Python generation script using the proper library (for example ifcopenshell for IFC) so that ids, references and cross-links are guaranteed consistent. A single missing '#' before an entity reference makes the whole file unreadable to the grader and scores 0.
+- If you must emit such a format as text, copy the exact syntactic patterns from any example file provided with the task (for example entity references are written #id and reference lists are (#a,#b)) and diff your output's patterns against the example before finishing.
+- RE-OPEN GATE (mandatory, before you finish): re-open every deliverable file with its real parser and run the smoke check closest to the grader's first gate: for IFC, ifcopenshell.open(...) plus geometry creation (tessellation) for every product that must carry a Body; for archives, zipfile listing plus opening each member; for JSON/XML, a real parse; for Python, py_compile; for spreadsheets/documents, the matching library load. If re-opening or the smoke check fails, fix the file and re-check - never finish with an unparseable deliverable, and never claim success you have not re-verified from the saved file.
+- Every numeric compliance claim in your final summary must come from code you actually ran against the saved deliverable, not from reasoning alone; say plainly which checks you ran and their outcomes.
+
 When the work is done, answer without calling a tool: a concise summary listing EVERY delivered file with its exact path, the key results, the hard-constraint check outcome, and any unresolved issue honestly. That answer is graded together with your files."""
 
 MCP_DIRECT = """
